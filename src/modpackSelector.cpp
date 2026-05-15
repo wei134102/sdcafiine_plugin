@@ -17,7 +17,7 @@
 #include <utils/logger.h>
 #include <wups/storage.h>
 
-#define TEXT_SEL(x, text1, text2) ((x) ? (text1) : (text2))
+#define TEXT_SEL(x, text1, text2) ((x) ? (">> ") : ("    "))
 
 uint8_t *screenBuffer_0 = nullptr;
 uint8_t *screenBuffer_1 = nullptr;
@@ -43,7 +43,7 @@ bool ScreenInit() {
             screenBuffer_1 = nullptr;
         }
         DEBUG_FUNCTION_LINE_ERR("Failed to allocate screenBuffer");
-        OSFatal("SDCafiine plugin: Failed to allocate screenBuffer.");
+        OSFatal("SDCafiine：无法分配屏幕缓冲。");
         return false;
     }
     OSScreenSetBufferEx(SCREEN_TV, (void *) screenBuffer_0);
@@ -111,16 +111,16 @@ void HandleMultiModPacks(uint64_t titleID) {
         DIR *dir = opendir(modTitleIDPathOld.c_str());
         if (dir) {
             if (!ScreenInit()) {
-                OSFatal("SDCafiine plugin: Please migrate sd:/sdcafiine to sd:/wiiu/sdcafiine.");
+                OSFatal("SDCafiine：请将 sd:/sdcafiine 迁移到 sd:/wiiu/sdcafiine。");
             }
             OSScreenClearBufferEx(SCREEN_TV, 0);
             OSScreenClearBufferEx(SCREEN_DRC, 0);
-            console_print_pos(-2, -1, "SDCafiine plugin " VERSION_FULL);
-            console_print_pos(-2, 2, "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
-            console_print_pos(-2, 3, "!!!         OLD DIRECTORY STRUCTURE DETECTED.           !!!");
-            console_print_pos(-2, 4, "!!! Please migrate sd:/sdcafiine to sd:/wiiu/sdcafiine. !!!");
-            console_print_pos(-2, 5, "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
-            console_print_pos(-2, 7, "Loading game without mods");
+            console_print_pos(-2, -1, "SDCafiine 插件 " VERSION_FULL);
+            console_print_pos(-2, 2, "===========================================================");
+            console_print_pos(-2, 3, "  检测到旧版目录结构");
+            console_print_pos(-2, 4, "  请将 sd:/sdcafiine 迁移到 sd:/wiiu/sdcafiine");
+            console_print_pos(-2, 5, "===========================================================");
+            console_print_pos(-2, 7, "将不使用 Mod 启动游戏");
             closedir(dir);
 
             OSScreenFlipBuffersEx(SCREEN_TV);
@@ -197,9 +197,9 @@ void HandleMultiModPacks(uint64_t titleID) {
             if (initScreen) {
                 OSScreenClearBufferEx(SCREEN_TV, 0);
                 OSScreenClearBufferEx(SCREEN_DRC, 0);
-                console_print_pos(x_offset, -1, "SDCafiine plugin " VERSION_FULL);
-                console_print_pos(x_offset, 1, "Preparing modpack \"%s\"...", modTitlePath.begin()->first.c_str());
-                console_print_pos(x_offset, 3, "Press MINUS to open menu");
+                console_print_pos(x_offset, -1, "SDCafiine 插件 " VERSION_FULL);
+                console_print_pos(x_offset, 1, "正在准备整合包「%s」…", modTitlePath.begin()->first.c_str());
+                console_print_pos(x_offset, 3, "按 MINUS 打开菜单");
                 // Flip buffers
                 OSScreenFlipBuffersEx(SCREEN_TV);
                 OSScreenFlipBuffersEx(SCREEN_DRC);
@@ -219,8 +219,8 @@ void HandleMultiModPacks(uint64_t titleID) {
                 OSScreenClearBufferEx(SCREEN_TV, 0);
                 OSScreenClearBufferEx(SCREEN_DRC, 0);
 
-                console_print_pos(x_offset, -1, "SDCafiine plugin " VERSION_FULL);
-                console_print_pos(x_offset, 1, "Save settings...");
+                console_print_pos(x_offset, -1, "SDCafiine 插件 " VERSION_FULL);
+                console_print_pos(x_offset, 1, "正在保存设置…");
 
                 // Flip buffers
                 OSScreenFlipBuffersEx(SCREEN_TV);
@@ -263,14 +263,14 @@ void HandleMultiModPacks(uint64_t titleID) {
             if (initScreen) {
                 OSScreenClearBufferEx(SCREEN_TV, 0);
                 OSScreenClearBufferEx(SCREEN_DRC, 0);
-                console_print_pos(x_offset, -1, "SDCafiine plugin " VERSION_FULL);
-                console_print_pos(x_offset, 1, "Press A to launch a modpack");
-                console_print_pos(x_offset, 2, "Press B to launch without a modpack");
+                console_print_pos(x_offset, -1, "SDCafiine 插件 " VERSION_FULL);
+                console_print_pos(x_offset, 1, "按 A 启动选中的整合包");
+                console_print_pos(x_offset, 2, "按 B 不使用整合包直接启动");
                 if (modTitlePath.size() == 1) {
                     if (gAutoApplySingleModpack) {
-                        console_print_pos(x_offset, 4, "Press MINUS to disable autostart for a single modpack");
+                        console_print_pos(x_offset, 4, "按 MINUS 关闭「单整合包自动套用」");
                     } else {
-                        console_print_pos(x_offset, 4, "Press MINUS to enable autostart for a single modpack");
+                        console_print_pos(x_offset, 4, "按 MINUS 开启「单整合包自动套用」");
                     }
                 }
                 int y_offset = displayAutoSkipOption ? 6 : 4;
@@ -296,7 +296,7 @@ void HandleMultiModPacks(uint64_t titleID) {
                 }
 
                 if (max_pages > 0) {
-                    console_print_pos(x_offset, 17, "Page %02d/%02d. Press L/R to change page.", page + 1, max_pages);
+                    console_print_pos(x_offset, 17, "第 %02d/%02d 页，L/R 翻页", page + 1, max_pages);
                 }
 
                 // Flip buffers
@@ -323,45 +323,45 @@ bool ReplaceContent(const std::string &basePath, const std::string &modpack) {
         auto screenWasAllocated = screenBuffer_0 != nullptr;
 
         if (!ScreenInit()) {
-            OSFatal("SDCafiine plugin: Failed to apply the modpack.");
+            OSFatal("SDCafiine：无法应用整合包。");
         }
         uint32_t sleepTime = 3000;
         DEBUG_FUNCTION_LINE_ERR("Failed to apply the modpack. Starting without mods.");
         OSScreenClearBufferEx(SCREEN_TV, 0);
         OSScreenClearBufferEx(SCREEN_DRC, 0);
-        console_print_pos(-2, -1, "SDCafiine plugin " VERSION VERSION_EXTRA);
-        console_print_pos(-2, 1, "Failed to apply the modpack. Starting without mods...");
+        console_print_pos(-2, -1, "SDCafiine 插件 " VERSION VERSION_EXTRA);
+        console_print_pos(-2, 1, "无法应用整合包，将不使用 Mod 启动…");
         bool folderExists = false;
         struct stat st {};
         std::string contentPath = (std::string(modpack) + "/content");
         if (stat(contentPath.c_str(), &st) >= 0) {
             folderExists = true;
         } else {
-            console_print_pos(-2, 3, "No /vol/content replacement found (%s)", contentPath.c_str());
+            console_print_pos(-2, 3, "未找到 /vol/content 替换：%s", contentPath.c_str());
         }
 
         std::string aocPath = (std::string(modpack) + "/aoc");
         if (stat(aocPath.c_str(), &st) >= 0) {
             folderExists = true;
         } else {
-            console_print_pos(-2, 4, "No /vol/aoc replacement found (%s)", aocPath.c_str());
+            console_print_pos(-2, 4, "未找到 /vol/aoc 替换：%s", aocPath.c_str());
         }
         if (folderExists) {
-            console_print_pos(-2, 6, "ContentRedirection_AddFSLayer failed");
+            console_print_pos(-2, 6, "ContentRedirection_AddFSLayer 失败");
         } else {
             sleepTime = 5000;
-            console_print_pos(-2, 6, "You need at least one of the replacements!");
+            console_print_pos(-2, 6, "整合包中至少需要 content 或 aoc 其一！");
 
             DIR *dir = opendir(basePath.c_str());
             if (dir) {
                 auto res = readdir(dir);
                 if (res != nullptr) {
                     sleepTime = 7000;
-                    console_print_pos(-2, 8, "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
-                    console_print_pos(-2, 9, "!!! OLD DIRECTORY STRUCTURE DETECTED.                          !!!");
-                    console_print_pos(-2, 10, "!!! Please migrate to the new directory structure.             !!!");
-                    console_print_pos(-2, 11, R"(!!! Move the files into the "content" directory of the modpack !!!)");
-                    console_print_pos(-2, 12, "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
+                    console_print_pos(-2, 8, "==========================================================");
+                    console_print_pos(-2, 9, "  检测到旧版整合包目录结构");
+                    console_print_pos(-2, 10, "  请迁移到新版结构");
+                    console_print_pos(-2, 11, "  将文件放入整合包的 content 子目录中");
+                    console_print_pos(-2, 12, "==========================================================");
                 }
                 closedir(dir);
             }

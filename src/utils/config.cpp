@@ -34,20 +34,20 @@ static WUPSConfigAPICallbackStatus ConfigMenuOpenedCallback(WUPSConfigCategoryHa
 
 
         root.add(WUPSConfigItemBoolean::Create(SDCAFIINE_ENABLED_STRING,
-                                               "Enable SDCafiine (game needs to be restarted)",
+                                               "开启 SDCafiine（更改后需重启游戏）",
                                                DEFAULT_SDCAFIINE_ENABLED, gSDCafiineEnabled,
                                                &bool_item_callback));
 
 
-        auto advancedSettings = WUPSConfigCategory::Create("Advanced settings");
+        auto advancedSettings = WUPSConfigCategory::Create("高级设置");
 
         advancedSettings.add(WUPSConfigItemBoolean::Create(AUTO_APPLY_SINGLE_MODPACK_STRING,
-                                                           "Auto apply the modpack if only one modpack exists",
+                                                           "仅有一个整合包时自动应用",
                                                            DEFAULT_AUTO_APPLY_SINGLE_MODPACK, gAutoApplySingleModpack,
                                                            &bool_item_callback));
 
         advancedSettings.add(WUPSConfigItemBoolean::Create(SKIP_PREPARE_FOR_SINGLE_MODPACK_STRING,
-                                                           "Skip \"Preparing modpack...\" screen",
+                                                           "跳过「正在准备整合包…」界面",
                                                            DEFAULT_SKIP_PREPARE_IF_SINGLE_MODPACK, gSkipPrepareIfSingleModpack,
                                                            &bool_item_callback));
         root.add(std::move(advancedSettings));
@@ -84,7 +84,7 @@ void InitStorageAndConfig() {
         DEBUG_FUNCTION_LINE_ERR("Failed to save storage: %s (%d)", WUPSStorageAPI_GetStatusStr(err), err);
     }
 
-    WUPSConfigAPIOptionsV1 configOptions = {.name = "SDCafiine"};
+    WUPSConfigAPIOptionsV1 configOptions = {.name = "SDCafiine 整合包"};
     WUPSConfigAPIStatus configErr;
     if ((configErr = WUPSConfigAPI_Init(configOptions, ConfigMenuOpenedCallback, ConfigMenuClosedCallback)) != WUPSCONFIG_API_RESULT_SUCCESS) {
         DEBUG_FUNCTION_LINE_ERR("Failed to init config api: %s (%d)", WUPSConfigAPI_GetStatusStr(configErr), configErr);

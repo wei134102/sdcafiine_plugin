@@ -8,7 +8,7 @@
 #include <wups/config/WUPSConfigItemBoolean.h>
 
 WUPS_PLUGIN_NAME("SDCafiine");
-WUPS_PLUGIN_DESCRIPTION("SDCafiine");
+WUPS_PLUGIN_DESCRIPTION("SDCafiine：从 SD 卡为游戏加载整合包（内容 / DLC 重定向）。");
 WUPS_PLUGIN_VERSION(VERSION_FULL);
 WUPS_PLUGIN_AUTHOR("Maschell");
 WUPS_PLUGIN_LICENSE("GPL");
@@ -20,7 +20,7 @@ INITIALIZE_PLUGIN() {
     ContentRedirectionStatus error;
     if ((error = ContentRedirection_InitLibrary()) != CONTENT_REDIRECTION_RESULT_SUCCESS) {
         DEBUG_FUNCTION_LINE_ERR("Failed to init ContentRedirection. Error %s %d", ContentRedirection_GetStatusStr(error), error);
-        OSFatal("Failed to init ContentRedirection.");
+        OSFatal("SDCafiine：无法初始化 Content Redirection（内容重定向）。");
     }
 
     InitStorageAndConfig();
