@@ -459,9 +459,9 @@ void HandleMultiModPacks(uint64_t titleID) {
                 const int endIdx = (startIdx + perPage < packCount) ? (startIdx + perPage) : packCount;
                 for (int i = startIdx; i < endIdx; i++) {
                     if (i == selected) {
-                        TtfOsScreen_Printf(row++, kColSelect, "▶ %s", packNames[i]);
+                        TtfOsScreen_Printf(row++, kColSelect, "> %s", packNames[i]);
                     } else {
-                        TtfOsScreen_Printf(row++, kColWhite, "   %s", packNames[i]);
+                        TtfOsScreen_Printf(row++, kColWhite, "  %s", packNames[i]);
                     }
                 }
 

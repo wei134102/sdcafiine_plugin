@@ -500,7 +500,7 @@ static void rasterizeGlyph(OSScreenID screen, int scrW, int scrH,
         if (e->x1 < minX) minX = e->x1;
         if (e->x1 > maxX) maxX = e->x1;
         if (e->y0 < minY) minY = e->y0;
-        if (e->y0 > maxY) maxY = e->y0;
+        if (e->y1 > maxY) maxY = e->y1;
     }
 
     int ix0 = (int)minX - 1;
